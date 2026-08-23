@@ -109,11 +109,11 @@ export default function Services() {
                   aria-pressed={active}
                   className={`border px-4 py-2.5 font-mono text-[11px] tracking-[0.18em] uppercase transition-all duration-200 ${
                     active
-                      ? "border-blaze-500 bg-blaze-500 text-coal-950"
+                      ? "border-blaze-500 bg-blaze-500 text-char"
                       : "border-coal-700 text-bone-dim hover:border-bone-faint hover:text-bone"
                   }`}
                 >
-                  {c} <span className={active ? "text-coal-950/60" : "text-bone-faint"}>{count}</span>
+                  {c} <span className={active ? "text-char/60" : "text-bone-faint"}>{count}</span>
                 </button>
               );
             })}
@@ -150,7 +150,7 @@ export default function Services() {
                             {s.name.toUpperCase()}
                           </h3>
                           {s.popular && (
-                            <span className="bg-blaze-500 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.18em] text-coal-950">
+                            <span className="bg-blaze-500 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.18em] text-char">
                               POPULAR
                             </span>
                           )}
@@ -187,7 +187,7 @@ export default function Services() {
                         </div>
                         <Link
                           to={`/booking?service=${s.id}`}
-                          className="border border-coal-600 px-4 py-3 font-mono text-[10px] tracking-[0.16em] text-bone-dim transition-all duration-200 hover:border-blaze-500 hover:bg-blaze-500 hover:text-coal-950"
+                          className="border border-coal-600 px-4 py-3 font-mono text-[10px] tracking-[0.16em] text-bone-dim transition-all duration-200 hover:border-blaze-500 hover:bg-blaze-500 hover:text-char"
                         >
                           BOOK →
                         </Link>

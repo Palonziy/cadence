@@ -203,7 +203,7 @@ export function BtnPrimary({
   disabled?: boolean;
   className?: string;
 }) {
-  const cls = `group inline-flex items-center gap-3 bg-blaze-500 px-7 py-4 font-mono text-sm font-semibold tracking-[0.14em] text-coal-950 transition-all duration-200 hover:bg-blaze-400 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none ${className}`;
+  const cls = `group inline-flex items-center gap-3 bg-blaze-500 px-7 py-4 font-mono text-sm font-semibold tracking-[0.14em] text-char transition-all duration-200 hover:bg-blaze-400 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none ${className}`;
   if (to) {
     return (
       <Link to={to} className={cls}>

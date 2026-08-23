@@ -1,21 +1,77 @@
 @import "tailwindcss";
 
-@theme {
-  --color-coal-950: #141414;
-  --color-coal-900: #191919;
-  --color-coal-850: #1e1e1e;
-  --color-coal-800: #242424;
-  --color-coal-750: #2a2a2a;
-  --color-coal-700: #343434;
-  --color-coal-600: #4a4a48;
-  --color-coal-500: #605f5c;
-  --color-bone: #f2eee6;
-  --color-bone-dim: #a9a59c;
-  --color-bone-faint: #76736b;
-  --color-blaze-400: #ff7d26;
-  --color-blaze-500: #ff6600;
-  --color-blaze-600: #e05a02;
+/* ---------- runtime theme tokens ---------- */
+:root {
+  color-scheme: dark;
+  --t-base: #141414;
+  --t-inset: #191919;
+  --t-panel: #1e1e1e;
+  --t-panel2: #242424;
+  --t-panel3: #2a2a2a;
+  --t-line: #343434;
+  --t-line-strong: #4a4a48;
+  --t-line-soft: #605f5c;
+  --t-ink: #f2eee6;
+  --t-muted: #a9a59c;
+  --t-faint: #76736b;
+  --t-blaze: #ff6600;
+  --t-blaze-hi: #ff7d26;
+  --t-blaze-lo: #e05a02;
+  --ghost-stroke: rgba(242, 238, 230, 0.22);
+  --grid-line: rgba(242, 238, 230, 0.035);
+  --hatch-line: rgba(255, 102, 0, 0.07);
+  --noise-op: 0.05;
+  --sb-track: #191919;
+  --sb-thumb: #343434;
+  --shadow-strong: rgba(0, 0, 0, 0.8);
+  --shadow-soft: rgba(0, 0, 0, 0.5);
+}
 
+[data-theme="light"] {
+  color-scheme: light;
+  --t-base: #f4f2ed;
+  --t-inset: #ece9e1;
+  --t-panel: #ffffff;
+  --t-panel2: #f9f8f4;
+  --t-panel3: #f0eee7;
+  --t-line: #dfdbd1;
+  --t-line-strong: #c4bfb1;
+  --t-line-soft: #a29e90;
+  --t-ink: #1e1d19;
+  --t-muted: #5f5c54;
+  --t-faint: #8d8a7f;
+  --t-blaze: #de5403;
+  --t-blaze-hi: #c74a02;
+  --t-blaze-lo: #b23f01;
+  --ghost-stroke: rgba(30, 29, 25, 0.18);
+  --grid-line: rgba(30, 29, 25, 0.055);
+  --hatch-line: rgba(222, 84, 3, 0.09);
+  --noise-op: 0.04;
+  --sb-track: #ece9e1;
+  --sb-thumb: #cbc6b8;
+  --shadow-strong: rgba(30, 29, 25, 0.18);
+  --shadow-soft: rgba(30, 29, 25, 0.1);
+}
+
+@theme inline {
+  --color-coal-950: var(--t-base);
+  --color-coal-900: var(--t-inset);
+  --color-coal-850: var(--t-panel);
+  --color-coal-800: var(--t-panel2);
+  --color-coal-750: var(--t-panel3);
+  --color-coal-700: var(--t-line);
+  --color-coal-600: var(--t-line-strong);
+  --color-coal-500: var(--t-line-soft);
+  --color-bone: var(--t-ink);
+  --color-bone-dim: var(--t-muted);
+  --color-bone-faint: var(--t-faint);
+  --color-blaze-400: var(--t-blaze-hi);
+  --color-blaze-500: var(--t-blaze);
+  --color-blaze-600: var(--t-blaze-lo);
+  --color-char: #141414;
+}
+
+@theme {
   --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
@@ -23,8 +79,7 @@
   --animate-marquee: marquee 36s linear infinite;
   --animate-blink: blink 1.6s steps(2, start) infinite;
   --animate-ping-slow: ping-slow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  --animate-spin-slow: rot 0.8s linear infinite;
-  --animate-spin-slower: rot 16s linear infinite;
+  --animate-spin-slow: rot 14s linear infinite;
 
   @keyframes marquee {
     to {
@@ -59,20 +114,21 @@ html {
 }
 
 body {
-  background-color: var(--color-coal-950);
-  color: var(--color-bone);
+  background-color: var(--t-base);
+  color: var(--t-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 ::selection {
-  background: var(--color-blaze-500);
+  background: var(--t-blaze);
   color: #141414;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-blaze-500);
+  outline: 2px solid var(--t-blaze);
   outline-offset: 2px;
 }
 
@@ -80,24 +136,24 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #191919;
+  background: var(--sb-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #343434;
-  border: 2px solid #191919;
+  background: var(--sb-thumb);
+  border: 2px solid var(--sb-track);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff6600;
+  background: var(--t-blaze);
 }
 
 @utility text-outline {
-  -webkit-text-stroke: 1.5px rgba(242, 238, 230, 0.22);
+  -webkit-text-stroke: 1.5px var(--ghost-stroke);
   color: transparent;
 }
 
 @utility bg-grid {
-  background-image: linear-gradient(rgba(242, 238, 230, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(242, 238, 230, 0.035) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -105,7 +161,7 @@ body {
   background-image: repeating-linear-gradient(
     -45deg,
     transparent 0 9px,
-    rgba(255, 102, 0, 0.07) 9px 10px
+    var(--hatch-line) 9px 10px
   );
 }
 

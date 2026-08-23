@@ -27,7 +27,7 @@ function MapSketch() {
     <div className="relative overflow-hidden border border-coal-600 bg-coal-900">
       <svg viewBox="0 0 480 420" className="w-full" role="img" aria-label="Stylized map: Cadence at Lyndale Ave S and the Midtown Greenway, one block north of the trail">
         {/* blocks */}
-        <g fill="#1f1f1f">
+        <g className="fill-coal-800">
           <rect x="0" y="0" width="140" height="110" />
           <rect x="160" y="0" width="150" height="110" />
           <rect x="330" y="0" width="150" height="110" />
@@ -39,35 +39,35 @@ function MapSketch() {
           <rect x="330" y="330" width="150" height="90" />
         </g>
         {/* streets */}
-        <g stroke="#2c2c2c" strokeWidth="2">
+        <g className="stroke-coal-700" fill="none" strokeWidth="2">
           <line x1="150" y1="0" x2="150" y2="420" strokeWidth="18" />
           <line x1="320" y1="0" x2="320" y2="420" strokeWidth="12" />
           <line x1="0" y1="120" x2="480" y2="120" strokeWidth="16" />
           <line x1="0" y1="285" x2="480" y2="285" strokeWidth="8" />
         </g>
         {/* the greenway */}
-        <line x1="0" y1="300" x2="480" y2="300" stroke="#ff6600" strokeWidth="10" opacity="0.9" />
-        <line x1="0" y1="300" x2="480" y2="300" stroke="#141414" strokeWidth="2" strokeDasharray="14 10" />
+        <line x1="0" y1="300" x2="480" y2="300" className="stroke-blaze-500" strokeWidth="10" opacity="0.9" />
+        <line x1="0" y1="300" x2="480" y2="300" className="stroke-char" strokeWidth="2" strokeDasharray="14 10" />
         {/* labels */}
-        <g fontFamily="IBM Plex Mono, monospace" fontSize="11" letterSpacing="3" fill="#76736b">
+        <g fontFamily="IBM Plex Mono, monospace" fontSize="11" letterSpacing="3" className="fill-bone-faint">
           <text x="138" y="60" transform="rotate(90 138 60)">LYNDALE AVE S</text>
           <text x="310" y="210" transform="rotate(90 310 210)">BLAISDELL AVE</text>
           <text x="18" y="110">W LAKE ST</text>
-          <text x="330" y="292" fill="#ff7d26">MIDTOWN GREENWAY →</text>
+          <text x="330" y="292" className="fill-blaze-400">MIDTOWN GREENWAY →</text>
           <text x="18" y="352" fontSize="10">W 29TH ST</text>
         </g>
         {/* marker */}
         <g transform="translate(150 285)">
-          <circle r="26" fill="#ff6600" opacity="0.15">
+          <circle r="26" className="fill-blaze-500" opacity="0.15">
             <animate attributeName="r" values="14;30;14" dur="2.6s" repeatCount="indefinite" />
             <animate attributeName="opacity" values="0.25;0;0.25" dur="2.6s" repeatCount="indefinite" />
           </circle>
-          <rect x="-7" y="-7" width="14" height="14" fill="#ff6600" transform="rotate(45)" />
-          <circle r="3" fill="#141414" />
+          <rect x="-7" y="-7" width="14" height="14" className="fill-blaze-500" transform="rotate(45)" />
+          <circle r="3" className="fill-char" />
         </g>
         <g fontFamily="IBM Plex Mono, monospace" fontSize="11" letterSpacing="2">
-          <rect x="166" y="238" width="158" height="26" fill="#141414" stroke="#4a4a48" />
-          <text x="176" y="255" fill="#f2eee6">CADENCE · №2916</text>
+          <rect x="166" y="238" width="158" height="26" className="fill-coal-950 stroke-coal-600" />
+          <text x="176" y="255" className="fill-bone">CADENCE · №2916</text>
         </g>
       </svg>
       <a

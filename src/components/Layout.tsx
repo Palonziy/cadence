@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { HOURS, SHOP } from "../data";
 import { chicagoClock, getLeadTime, hoursTodayIndex, openStatus } from "../lib/shop";
+import { useTheme } from "../lib/theme";
 import { Cog, Mail, MenuIcon, Phone, Pin, XIcon } from "./Icons";
 
 const NAV = [
@@ -17,6 +18,39 @@ export function ScrollToTop() {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
   return null;
+}
+
+/* ---------- theme toggle ---------- */
+function ThemeToggle({ compact = false }: { compact?: boolean }) {
+  const { theme, toggle } = useTheme();
+  const light = theme === "light";
+  return (
+    <button
+      onClick={toggle}
+      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+      aria-pressed={light}
+      title={light ? "Dark mode" : "Light mode"}
+      className={`flex items-center justify-center border border-coal-700 text-bone transition-all duration-200 hover:border-blaze-500 hover:text-blaze-400 ${
+        compact ? "h-10 w-10" : "h-10 gap-2.5 px-3.5"
+      }`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className={`h-[18px] w-[18px] transition-transform duration-500 ease-out ${
+          light ? "rotate-180" : "rotate-0"
+        }`}
+      >
+        <rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M19.5 4.5v15h-15Z" fill="currentColor" />
+      </svg>
+      {!compact && (
+        <span className="font-mono text-[10px] font-medium tracking-[0.24em]">
+          {light ? "DARK" : "LIGHT"}
+        </span>
+      )}
+    </button>
+  );
 }
 
 /* ---------- live status strip ---------- */
@@ -74,7 +108,7 @@ function Header() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
         <Link to="/" className="group flex items-center gap-3" aria-label="Cadence home">
-          <Cog className="h-9 w-9 animate-spin-slower text-blaze-500" />
+          <Cog className="h-9 w-9 text-blaze-500 transition-transform duration-500 group-hover:rotate-45" />
           <span className="font-display text-[28px] leading-none tracking-[0.08em] text-bone">
             CADENCE
             <span className="ml-2 hidden align-middle font-mono text-[10px] tracking-[0.2em] text-bone-faint sm:inline">
@@ -83,7 +117,7 @@ function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {NAV.map((n) => (
             <NavLink
               key={n.to}
@@ -102,22 +136,26 @@ function Header() {
               )}
             </NavLink>
           ))}
+          <ThemeToggle />
           <Link
             to="/booking"
-            className="bg-blaze-500 px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.18em] text-coal-950 transition-all duration-200 hover:bg-blaze-400 hover:-translate-y-0.5"
+            className="bg-blaze-500 px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.18em] text-char transition-all duration-200 hover:bg-blaze-400 hover:-translate-y-0.5"
           >
             BOOK A SLOT
           </Link>
         </nav>
 
-        <button
-          className="flex h-10 w-10 items-center justify-center border border-coal-700 text-bone lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <XIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2.5 lg:hidden">
+          <ThemeToggle compact />
+          <button
+            className="flex h-10 w-10 items-center justify-center border border-coal-700 text-bone"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <XIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* mobile panel */}
@@ -144,7 +182,7 @@ function Header() {
             ))}
             <Link
               to="/booking"
-              className="mt-4 bg-blaze-500 px-5 py-4 text-center font-mono text-sm font-semibold tracking-[0.18em] text-coal-950"
+              className="mt-4 bg-blaze-500 px-5 py-4 text-center font-mono text-sm font-semibold tracking-[0.18em] text-char"
             >
               BOOK A SLOT
             </Link>
@@ -251,8 +289,9 @@ function Noise() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[60] opacity-[0.05] mix-blend-overlay"
+      className="pointer-events-none fixed inset-0 z-[60] mix-blend-overlay"
       style={{
+        opacity: "var(--noise-op)",
         backgroundImage:
           "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")",
       }}

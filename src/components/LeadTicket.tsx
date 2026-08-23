@@ -39,7 +39,7 @@ export function LeadTicket({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`group relative border border-coal-600 bg-coal-850 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] transition-transform duration-500 ${className}`}
+      className={`group relative border border-coal-600 bg-coal-850 shadow-[0_24px_60px_-24px_var(--shadow-strong)] transition-transform duration-500 ${className}`}
     >
       <Notch side="left" />
       <Notch side="right" />

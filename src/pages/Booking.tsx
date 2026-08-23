@@ -223,7 +223,7 @@ export default function Booking() {
                             aria-pressed={bike === b}
                             className={`border px-4 py-3 font-mono text-[11px] tracking-[0.16em] uppercase transition-all duration-200 ${
                               bike === b
-                                ? "border-blaze-500 bg-blaze-500 text-coal-950"
+                                ? "border-blaze-500 bg-blaze-500 text-char"
                                 : "border-coal-600 text-bone-dim hover:border-bone-faint hover:text-bone"
                             }`}
                           >

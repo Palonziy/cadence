@@ -67,7 +67,7 @@ function RateTables() {
                         {s.name.toUpperCase()}
                       </span>
                       {s.popular && (
-                        <span className="ml-3 bg-blaze-500 px-2 py-0.5 align-middle font-mono text-[9px] font-semibold tracking-[0.18em] text-coal-950">
+                        <span className="ml-3 bg-blaze-500 px-2 py-0.5 align-middle font-mono text-[9px] font-semibold tracking-[0.18em] text-char">
                           POPULAR
                         </span>
                       )}
@@ -139,7 +139,7 @@ function Combos() {
                   <span className="font-display text-6xl leading-none text-bone transition-colors group-hover:text-blaze-500">
                     ${c.price}
                   </span>
-                  <span className="bg-blaze-500 px-2.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-coal-950">
+                  <span className="bg-blaze-500 px-2.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-char">
                     SAVE ${c.save}
                   </span>
                 </div>
